@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi panel de actividades</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Proyecto en html</HTML></h1>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-tareas">
+      <h2 id="titulo-tareas">Tareas de hoy</h2>
+      <ul>
+        <li>
+          <span>Estudiar redes para CCNA</span>
+          <span class="badge-prioridad">alta</span>
+        </li>
+        <li>
+          <span>Repasar código en Visual Studio Code</span>
+          <span class="badge-prioridad">media</span>
+        </li>
+        <li>
+          <span>Organizar escritorio</span>
+          <span class="badge-prioridad">baja</span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-nueva-tarea">
+      <h2 id="titulo-nueva-tarea">Nueva tarea</h2>
+      <form action="#" method="post">
+        <div>
+          <label for="titulo">Título de la tarea</label>
+          <input type="text" id="titulo" name="titulo" required maxlength="80">
+        </div>
+
+        <div>
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+        </div>
+
+        <div>
+          <label for="prioridad">Prioridad</label>
+          <select id="prioridad" name="prioridad">
+            <option value="baja">Baja</option>
+            <option value="media" selected>Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+
+        <button type="submit">Crear tarea</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Panel de actividades, hecho con HTML</p>
+  </footer>
+<script src="js/app.js"></script>
+</body>
+</html>
