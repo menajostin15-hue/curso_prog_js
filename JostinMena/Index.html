@@ -35,7 +35,7 @@
 
     <section aria-labelledby="titulo-nueva-tarea">
       <h2 id="titulo-nueva-tarea">Nueva tarea</h2>
-      <form action="#" method="post">
+      <form id="form-tarea">
         <div>
           <label for="titulo">Título de la tarea</label>
           <input type="text" id="titulo" name="titulo" required maxlength="80">
@@ -52,6 +52,13 @@
             <option value="baja">Baja</option>
             <option value="media" selected>Media</option>
             <option value="alta">Alta</option>
+          </select>
+        </div>
+
+        <button type="submit">Crear tarea</button>
+      </form>
+      <p id="aviso"></p>
+    </section>
           </select>
         </div>
 
