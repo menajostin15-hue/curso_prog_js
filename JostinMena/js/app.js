@@ -4,11 +4,12 @@ const tareas = [
   { titulo: "Repasar código en Visual Studio Code", prioridad: "media", estado: "completada" }
 ];
 
+const lista = document.querySelector("#lista-tareas");
+
 function esTituloValido(titulo) {
   const textoLimpio = titulo.trim();
   return textoLimpio.length >= 3 && textoLimpio.length <= 80;
 }
-
 
 function crearTarea(titulo, prioridad = "media") {
   if (!esTituloValido(titulo)) {
@@ -20,14 +21,13 @@ function crearTarea(titulo, prioridad = "media") {
     prioridad: prioridad,
     estado: "pendiente"
   });
+  renderTareas();
   return true;
 }
-
 
 function contarPendientes() {
   return tareas.filter(t => t.estado === "pendiente").length;
 }
-
 
 function listar() {
   console.log("--- Lista actual de tareas ---");
@@ -36,6 +36,23 @@ function listar() {
   }
 }
 
+function renderTareas() {
+  lista.innerHTML = "";
 
-listar();
-console.log("Tareas pendientes:", contarPendientes());
+  if (tareas.length === 0) {
+    lista.innerHTML = "<li>No hay tareas. Crea la primera.</li>";
+    return;
+  }
+
+  for (const tarea of tareas) {
+    const li = document.createElement("li");
+    li.textContent = `${tarea.titulo} (${tarea.prioridad})`;
+    li.classList.add("tarea");
+    if (tarea.estado === "completada") {
+      li.classList.add("hecha");
+    }
+    lista.append(li);
+  }
+}
+
+renderTareas();
