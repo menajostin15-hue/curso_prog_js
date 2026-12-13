@@ -1,0 +1,5 @@
+[
+  { "titulo": "Estudiar redes para CCNA", "prioridad": "alta", "estado": "pendiente" },
+  { "titulo": "Repasar código en Visual Studio Code", "prioridad": "media", "estado": "completada" },
+  { "titulo": "Terminar práctica final de JavaScript", "prioridad": "alta", "estado": "pendiente" }
+]
